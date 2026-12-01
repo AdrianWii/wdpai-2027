@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Model\Project;
+use DateTimeImmutable;
 use PDO;
 
 final class ProjectRepository extends Repository
 {
+    /** @return list<Project> */
     public function findAllWithOwner(): array
     {
         $statement = $this->connection->prepare(
@@ -26,7 +29,11 @@ final class ProjectRepository extends Repository
         );
         $statement->execute();
 
-        return $statement->fetchAll();
+        // return $statement->fetchAll();
+        return array_map(
+            fn (array $row): Project => $this->mapProject($row),
+            $statement->fetchAll(),
+        );
     }
 
     public function insert(
@@ -49,7 +56,7 @@ final class ProjectRepository extends Repository
         return (int) $statement->fetchColumn();
     }
 
-    public function findByIdWithOwner(int $id): ?array
+    public function findByIdWithOwner(int $id): ?Project
     {
         $statement = $this->connection->prepare(
             'SELECT
@@ -68,8 +75,25 @@ final class ProjectRepository extends Repository
         $statement->bindValue(':id', $id, PDO::PARAM_INT);
         $statement->execute();
 
-        $project = $statement->fetch();
+        $row = $statement->fetch();
 
-        return $project === false ? null : $project;
+        // return $project === false ? null : $project;
+        return $row === false ? null : $this->mapProject($row);
+    }
+
+    private function mapProject(array $row): Project
+    {
+        return new Project(
+            id: (int) $row['id'],
+            name: (string) $row['name'],
+            description: (string) $row['description'],
+            status: (string) $row['status'],
+            createdAt: new DateTimeImmutable((string) $row['created_at']),
+            ownerId: (int) $row['owner_id'],
+            ownerName: $row['owner_name'] !== null
+                ? (string) $row['owner_name']
+                : null,
+            ownerEmail: (string) $row['owner_email'],
+        );
     }
 }

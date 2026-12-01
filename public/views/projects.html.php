@@ -34,20 +34,20 @@ $activeNavigation = 'projects';
                     <?php foreach ($projects as $project): ?>
                         <article class="project-card">
                             <div class="project-card__meta">
-                                <span class="project-card__status project-card__status--<?= htmlspecialchars((string) $project['status'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars((string) $project['status'], ENT_QUOTES, 'UTF-8') ?>
+                                <span class="project-card__status project-card__status--<?= htmlspecialchars($project->status(), ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars((string) $project->status(), ENT_QUOTES, 'UTF-8') ?>
                                 </span>
-                                <span>#<?= htmlspecialchars((string) $project['id'], ENT_QUOTES, 'UTF-8') ?></span>
+                                <span>#<?= htmlspecialchars((string) $project->id(), ENT_QUOTES, 'UTF-8') ?></span>
                             </div>
                             <h2>
-                                <a href="/projects/<?= htmlspecialchars((string) $project['id'], ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars((string) $project['name'], ENT_QUOTES, 'UTF-8') ?>
+                                <a href="/projects/<?= htmlspecialchars((string) $project->id(), ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars((string) $project->name(), ENT_QUOTES, 'UTF-8') ?>
                                 </a>
                             </h2>
-                            <p><?= htmlspecialchars((string) $project['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= htmlspecialchars((string) $project->description(), ENT_QUOTES, 'UTF-8') ?></p>
                             <footer>
                                 Właściciel:
-                                <strong><?= htmlspecialchars((string) ($project['owner_name'] ?? $project['owner_email']), ENT_QUOTES, 'UTF-8') ?></strong>
+                                <strong><?= htmlspecialchars((string) ($project->ownerName() ?? $project->ownerEmail()), ENT_QUOTES, 'UTF-8') ?></strong>
                             </footer>
                         </article>
                     <?php endforeach; ?>

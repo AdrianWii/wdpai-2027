@@ -21,27 +21,27 @@ $activeNavigation = 'projects';
                 <header class="project-details__header">
                     <div>
                         <p class="projects-header__eyebrow">
-                            Projekt #<?= htmlspecialchars((string) $project['id'], ENT_QUOTES, 'UTF-8') ?>
+                            Projekt #<?= htmlspecialchars((string) $project->id(), ENT_QUOTES, 'UTF-8') ?>
                         </p>
-                        <h1><?= htmlspecialchars((string) $project['name'], ENT_QUOTES, 'UTF-8') ?></h1>
+                        <h1><?= htmlspecialchars($project->name(), ENT_QUOTES, 'UTF-8') ?></h1>
                     </div>
-                    <span class="project-card__status project-card__status--<?= htmlspecialchars((string) $project['status'], ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars((string) $project['status'], ENT_QUOTES, 'UTF-8') ?>
+                    <span class="project-card__status project-card__status--<?= htmlspecialchars($project->status(), ENT_QUOTES, 'UTF-8') ?>">
+                        <?= htmlspecialchars($project->status(), ENT_QUOTES, 'UTF-8') ?>
                     </span>
                 </header>
 
                 <p class="project-details__description">
-                    <?= htmlspecialchars((string) $project['description'], ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($project->description(), ENT_QUOTES, 'UTF-8') ?>
                 </p>
 
                 <dl class="project-details__meta">
                     <div>
                         <dt>Właściciel</dt>
-                        <dd><?= htmlspecialchars((string) ($project['owner_name'] ?? $project['owner_email']), ENT_QUOTES, 'UTF-8') ?></dd>
+                        <dd><?= htmlspecialchars($project->ownerDisplayName(), ENT_QUOTES, 'UTF-8') ?></dd>
                     </div>
                     <div>
                         <dt>E-mail</dt>
-                        <dd><?= htmlspecialchars((string) $project['owner_email'], ENT_QUOTES, 'UTF-8') ?></dd>
+                        <dd><?= htmlspecialchars($project->ownerEmail(), ENT_QUOTES, 'UTF-8') ?></dd>
                     </div>
                 </dl>
             </article>
